@@ -1,0 +1,27 @@
+
+name: Sync Models to Hugging Face
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'hf_models/**'
+      - '.github/workflows/sync-to-huggingface.yml'
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          lfs: true
+
+      - name: Upload models to Hugging Face
+        uses: huggingface/hub-sync@v0.3.0
+        with:
+          github_repo_id: ${{ github.repository }}
+          huggingface_repo_id: YOUR_USERNAME/brain-tumor-segmentation-models
+          hf_token: ${{ secrets.HF_TOKEN }}
+          repo_type: model
+          subdirectory: hf_models
